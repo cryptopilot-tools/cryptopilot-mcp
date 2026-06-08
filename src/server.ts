@@ -109,6 +109,12 @@ function asToolText(value: unknown): string {
 server.registerTool(
   "list_providers",
   {
+    annotations: {
+      title: "List Providers",
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: true,
+    },
     description: "List configured portfolio data providers and their capabilities.",
     outputSchema: {
       providers: z.array(
@@ -139,6 +145,12 @@ server.registerTool(
 server.registerTool(
   "list_accounts",
   {
+    annotations: {
+      title: "List Accounts",
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: true,
+    },
     description: "List canonical accounts from one configured provider or all configured providers.",
     inputSchema: {
       provider: z
@@ -167,6 +179,12 @@ server.registerTool(
 server.registerTool(
   "list_holdings",
   {
+    annotations: {
+      title: "List Holdings",
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: true,
+    },
     description: "List canonical holdings for an account from a configured provider.",
     inputSchema: {
       provider: z.string().describe("Provider id such as coinbase or snaptrade."),
@@ -196,6 +214,12 @@ if (providers.some((provider) => provider.capabilities.transactions)) {
   server.registerTool(
     "list_transactions",
     {
+      annotations: {
+        title: "List Transactions",
+        readOnlyHint: true,
+        destructiveHint: false,
+        openWorldHint: true,
+      },
       description: "List canonical transactions for an account from a configured provider.",
       inputSchema: {
         provider: z.string().describe("Provider id such as coinbase or snaptrade."),
@@ -225,6 +249,12 @@ if (providers.some((provider) => provider.capabilities.transactions)) {
 server.registerTool(
   "get_quote",
   {
+    annotations: {
+      title: "Get Quote",
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: true,
+    },
     description: "Get a canonical market quote for a symbol from a configured provider.",
     inputSchema: {
       provider: z.string().describe("Provider id such as coinbase or snaptrade."),
@@ -254,6 +284,12 @@ server.registerTool(
 server.registerTool(
   "get_provider_health",
   {
+    annotations: {
+      title: "Get Provider Health",
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: true,
+    },
     description: "Check health for one configured provider or all configured providers.",
     inputSchema: {
       provider: z
